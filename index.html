@@ -4,17 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>めんそーれ！我的沖繩旅遊提案</title>
-    <!-- 引入高質感字體與 Lucide 圖標庫 -->
-    <link href="https://googleapis.com" rel="stylesheet">
-    <script src="https://unpkg.com"></script>
     <style>
         :root {
-            --bg-cream: #FDFBF7;        /* 溫暖奶油米白 */
-            --bg-oat: #F5EFE6;          /* 舒適燕麥底色 */
-            --primary-red: #C36A55;     /* 傳統琉球紅點綴 */
-            --primary-blue: #4FA0B1;    /* 古宇利海島藍 */
-            --text-main: #4A443C;       /* 深焦糖褐文字 */
-            --text-muted: #8C8275;      /* 柔和次要文字 */
+            --bg-cream: #FDFBF7;
+            --bg-oat: #F5EFE6;
+            --primary-red: #C36A55;
+            --primary-blue: #4FA0B1;
+            --text-main: #4A443C;
+            --text-muted: #8C8275;
             --card-shadow: 0 8px 24px rgba(212, 163, 115, 0.08);
         }
 
@@ -32,7 +29,6 @@
             padding-bottom: 60px;
         }
 
-        /* 頂部海島風看板 */
         header {
             background: linear-gradient(135deg, #F5EFE6 0%, #E8DCC4 100%);
             padding: 40px 20px;
@@ -52,7 +48,6 @@
             font-size: 1rem;
         }
 
-        /* 分頁導覽列 */
         .tabs {
             display: flex;
             justify-content: center;
@@ -76,9 +71,6 @@
             font-weight: 500;
             transition: all 0.3s ease;
             border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .tab-btn.active {
@@ -100,7 +92,6 @@
             display: block;
         }
 
-        /* 溫馨提示卡片 */
         .intro-banner {
             background-color: white;
             border-left: 5px solid var(--primary-blue);
@@ -111,10 +102,9 @@
             font-size: 0.95rem;
         }
 
-        /* 日期選擇卡 */
         .date-selector {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            grid-template-columns: repeat(5, 1fr);
             gap: 10px;
             margin-bottom: 24px;
         }
@@ -122,7 +112,7 @@
         .date-card {
             background: white;
             border: 2px solid var(--bg-oat);
-            padding: 14px 10px;
+            padding: 14px 8px;
             border-radius: 12px;
             text-align: center;
             cursor: pointer;
@@ -143,65 +133,69 @@
         }
 
         .date-card h4 {
-            font-size: 1rem;
+            font-size: 0.95rem;
             margin-bottom: 2px;
             font-weight: 600;
         }
 
         .date-card p {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             opacity: 0.8;
         }
 
-        /* ===== 日期背景樣式 ===== */
-        
-        /* Day 1: 沖繩特產圖案背景 */
-        #day1 {
-            background: 
-                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(195, 106, 85, 0.03) 35px, rgba(195, 106, 85, 0.03) 70px),
-                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(79, 160, 177, 0.02) 35px, rgba(79, 160, 177, 0.02) 70px),
-                linear-gradient(135deg, #FFF9F0 0%, #F5EFE6 100%);
-            position: relative;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 24px;
+        .day-container {
+            display: none;
+            animation: fadeIn 0.3s ease;
         }
 
-        #day1::before {
-            content: '🍵 🏺 🪴 🥜 🍵 🏺 🪴 🥜 🍵 🏺 🪴 🥜';
+        .day-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .day-bg-wrapper {
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-bg-wrapper::before {
             position: absolute;
             top: 10px;
             right: 15px;
             font-size: 2rem;
             opacity: 0.15;
-            line-height: 1.2;
             pointer-events: none;
         }
 
-        /* Day 2: 煙火背景 */
-        #day2 {
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(255, 192, 203, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 40% 70%, rgba(255, 69, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 70% 60%, rgba(138, 43, 226, 0.12) 0%, transparent 50%),
-                linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            position: relative;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 24px;
-            color: white;
+        #day1 .day-bg-wrapper {
+            background: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(195, 106, 85, 0.03) 35px, rgba(195, 106, 85, 0.03) 70px),
+                        repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(79, 160, 177, 0.02) 35px, rgba(79, 160, 177, 0.02) 70px),
+                        linear-gradient(135deg, #FFF9F0 0%, #F5EFE6 100%);
         }
 
-        #day2::before {
-            content: '✨ 🎆 ✨ 🎆 ✨ 🎆 ✨ 🎆 ✨ 🎆 ✨ 🎆';
-            position: absolute;
-            top: 10px;
-            right: 15px;
+        #day1 .day-bg-wrapper::before {
+            content: '🍵 🏺 🪴 🥜';
+        }
+
+        #day2 .day-bg-wrapper {
+            background: radial-gradient(circle at 20% 30%, rgba(255, 192, 203, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 70%, rgba(255, 69, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(138, 43, 226, 0.12) 0%, transparent 50%),
+                        linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        #day2 .day-bg-wrapper::before {
+            content: '✨ 🎆';
             font-size: 1.8rem;
             opacity: 0.3;
-            line-height: 1.3;
-            pointer-events: none;
             animation: twinkle 2s infinite;
         }
 
@@ -210,31 +204,19 @@
             50% { opacity: 0.6; }
         }
 
-        #day2 h2 {
+        #day2 .day-header-text h2 {
             color: #FFD700;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         }
 
-        /* Day 3: 美麗海水族館背景 */
-        #day3 {
-            background: 
-                radial-gradient(ellipse at 50% 0%, rgba(79, 160, 177, 0.2) 0%, transparent 70%),
-                linear-gradient(180deg, #E0F6FF 0%, #B3E5FC 40%, #81D4FA 100%);
-            position: relative;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 24px;
+        #day3 .day-bg-wrapper {
+            background: radial-gradient(ellipse at 50% 0%, rgba(79, 160, 177, 0.2) 0%, transparent 70%),
+                        linear-gradient(180deg, #E0F6FF 0%, #B3E5FC 40%, #81D4FA 100%);
         }
 
-        #day3::before {
-            content: '🐠 🐟 🐡 🦈 🐙 🦑 🐠 🐟 🐡 🦈 🐙 🦑';
-            position: absolute;
-            top: 10px;
-            right: 15px;
+        #day3 .day-bg-wrapper::before {
+            content: '🐠 🐟 🐡 🦈';
             font-size: 2.2rem;
             opacity: 0.2;
-            line-height: 1.2;
-            pointer-events: none;
             animation: swim 20s linear infinite;
         }
 
@@ -243,59 +225,30 @@
             100% { transform: translateX(-50px); }
         }
 
-        /* Day 4: 購物血拼風格 1 */
-        #day4 {
-            background: 
-                repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(195, 106, 85, 0.04) 20px, rgba(195, 106, 85, 0.04) 40px),
-                linear-gradient(135deg, #FFE5D9 0%, #FFD7CC 50%, #FFC9B8 100%);
-            position: relative;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 24px;
+        #day4 .day-bg-wrapper {
+            background: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(195, 106, 85, 0.04) 20px, rgba(195, 106, 85, 0.04) 40px),
+                        linear-gradient(135deg, #FFE5D9 0%, #FFD7CC 50%, #FFC9B8 100%);
         }
 
-        #day4::before {
-            content: '🛍️ 👜 💄 👗 💍 👠 🛍️ 👜 💄 👗 💍 👠';
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 2rem;
-            opacity: 0.18;
-            line-height: 1.2;
-            pointer-events: none;
+        #day4 .day-bg-wrapper::before {
+            content: '🛍️ 👜 💄';
         }
 
-        /* Day 5: 購物血拼風格 2 */
-        #day5 {
-            background: 
-                repeating-linear-gradient(45deg, transparent, transparent 25px, rgba(79, 160, 177, 0.03) 25px, rgba(79, 160, 177, 0.03) 50px),
-                linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%);
-            position: relative;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 24px;
+        #day5 .day-bg-wrapper {
+            background: repeating-linear-gradient(45deg, transparent, transparent 25px, rgba(79, 160, 177, 0.03) 25px, rgba(79, 160, 177, 0.03) 50px),
+                        linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%);
         }
 
-        #day5::before {
-            content: '💳 🛒 👜 🎁 💎 👓 💳 🛒 👜 🎁 💎 👓';
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 2rem;
-            opacity: 0.18;
-            line-height: 1.2;
-            pointer-events: none;
+        #day5 .day-bg-wrapper::before {
+            content: '💳 🛒 👜';
         }
 
-        /* ===== 新的行程卡片樣式 ===== */
         .day-header {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 20px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 12px;
+            position: relative;
+            z-index: 2;
         }
 
         .day-header-emoji {
@@ -314,14 +267,12 @@
             margin: 2px 0 0 0;
         }
 
-        /* 行程卡片容器 */
         .itinerary-container {
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
-        /* 改進的行程卡片 */
         .activity-card {
             background: white;
             border-radius: 16px;
@@ -329,8 +280,6 @@
             box-shadow: var(--card-shadow);
             border-left: 4px solid var(--primary-blue);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
 
         .activity-card:hover {
@@ -338,17 +287,9 @@
             box-shadow: 0 12px 32px rgba(79, 160, 177, 0.15);
         }
 
-        .activity-card.dining {
-            border-left-color: var(--primary-red);
-        }
-
-        .activity-card.attraction {
-            border-left-color: #FFB347;
-        }
-
-        .activity-card.transport {
-            border-left-color: #87CEEB;
-        }
+        .activity-card.dining { border-left-color: var(--primary-red); }
+        .activity-card.attraction { border-left-color: #FFB347; }
+        .activity-card.transport { border-left-color: #87CEEB; }
 
         .activity-header {
             display: flex;
@@ -393,6 +334,7 @@
             resize: vertical;
             min-height: 70px;
             transition: all 0.3s ease;
+            width: 100%;
         }
 
         .activity-input:focus {
@@ -402,23 +344,6 @@
             box-shadow: 0 0 0 3px rgba(79, 160, 177, 0.1);
         }
 
-        .activity-input::placeholder {
-            color: #C9B8A8;
-        }
-
-        /* 時間段標籤 */
-        .time-period {
-            display: inline-block;
-            background: rgba(79, 160, 177, 0.1);
-            color: var(--primary-blue);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
-
-        /* 互動式檢查清單 */
         .checklist-item {
             display: flex;
             align-items: center;
@@ -444,16 +369,17 @@
             cursor: pointer;
         }
 
-        .checklist-item span {
-            font-size: 1rem;
-        }
-
         .checklist-item input[type="checkbox"]:checked + span {
             text-decoration: line-through;
             color: var(--text-muted);
         }
 
-        /* 相簿樣式 */
+        h3 {
+            color: var(--primary-red);
+            margin: 24px 0 16px 0;
+            font-size: 1.1rem;
+        }
+
         .photo-placeholder {
             background: white;
             border: 2px dashed #E8DCC4;
@@ -462,84 +388,53 @@
             border-radius: 12px;
             color: var(--text-muted);
         }
-
-        .day-content {
-            display: none;
-        }
-
-        .day-content.active {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        h3 {
-            color: var(--primary-red);
-            margin: 24px 0 16px 0;
-            font-size: 1.1rem;
-        }
     </style>
 </head>
 <body>
-
     <header>
         <h1>🌺 沖繩．海風與奶油陽光之旅</h1>
         <p>9/20 - 9/24 南沖繩國際通漫遊提案 ｜ めんそーれ</p>
     </header>
 
-    <!-- 功能頁籤切換 -->
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('itinerary')"><i data-lucide="map"></i> 行程規劃</button>
-        <button class="tab-btn" onclick="switchTab('packing')"><i data-lucide="check-square"></i> 行前清單</button>
-        <button class="tab-btn" onclick="switchTab('photos')"><i data-lucide="camera"></i> 回憶足跡</button>
+        <button class="tab-btn active" onclick="switchTab(event, 'itinerary')">行程規劃</button>
+        <button class="tab-btn" onclick="switchTab(event, 'packing')">行前清單</button>
+        <button class="tab-btn" onclick="switchTab(event, 'photos')">回憶足跡</button>
     </div>
 
     <div class="container">
-        
-        <!-- 區塊一：行程規劃 -->
+        <!-- 行程規劃 -->
         <div id="itinerary" class="tab-content active">
             <div class="intro-banner">
-                💡 <b>南沖繩旅遊小提醒</b>：主要活動範圍為<b>國際通及周邊景點</b>，建議搭乘單軌電車遊覽。詳情請查詢 <a href="https://beokinawa.jp/" class="inline-link" target="_blank" rel="noopener">Be.Okinawa 觀光官網</a>
+                💡 <b>南沖繩旅遊小提醒</b>：主要活動範圍為<b>國際通及周邊景點</b>，建議搭乘單軌電車遊覽。
             </div>
 
-            <!-- 日期選擇卡 -->
             <div class="date-selector">
-                <div class="date-card active" onclick="switchDay(event, 'day1')">
+                <div class="date-card active" data-day="day1" onclick="switchDay(this)">
                     <h4>Day 1</h4>
                     <p>9/20 (日)</p>
                 </div>
-                <div class="date-card" onclick="switchDay(event, 'day2')">
+                <div class="date-card" data-day="day2" onclick="switchDay(this)">
                     <h4>Day 2</h4>
                     <p>9/21 (一)</p>
                 </div>
-                <div class="date-card" onclick="switchDay(event, 'day3')">
+                <div class="date-card" data-day="day3" onclick="switchDay(this)">
                     <h4>Day 3</h4>
                     <p>9/22 (二)</p>
                 </div>
-                <div class="date-card" onclick="switchDay(event, 'day4')">
+                <div class="date-card" data-day="day4" onclick="switchDay(this)">
                     <h4>Day 4</h4>
                     <p>9/23 (三)</p>
                 </div>
-                <div class="date-card" onclick="switchDay(event, 'day5')">
+                <div class="date-card" data-day="day5" onclick="switchDay(this)">
                     <h4>Day 5</h4>
                     <p>9/24 (四)</p>
                 </div>
             </div>
 
-            <!-- Day 1: 9/20 -->
-            <div id="day1" class="day-content active">
-                <div style="padding: 20px; background: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(195, 106, 85, 0.03) 35px, rgba(195, 106, 85, 0.03) 70px), repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(79, 160, 177, 0.02) 35px, rgba(79, 160, 177, 0.02) 70px), linear-gradient(135deg, #FFF9F0 0%, #F5EFE6 100%); border-radius: 12px; margin-bottom: 20px; position: relative;">
-                    <div style="position: absolute; top: 10px; right: 15px; font-size: 2rem; opacity: 0.15; line-height: 1.2; pointer-events: none;">🍵 🏺 🪴 🥜</div>
+            <!-- Day 1 -->
+            <div id="day1" class="day-container active">
+                <div class="day-bg-wrapper">
                     <div class="day-header">
                         <div class="day-header-emoji">🍵</div>
                         <div class="day-header-text">
@@ -548,140 +443,98 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="itinerary-container">
                     <div class="activity-card transport">
                         <div class="activity-header">
                             <div class="activity-time">✈️ 抵達</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🛫</span>
-                                那霸機場入境
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🛫</span>那霸機場入境</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：10:00 降落 → 領行李 → 單軌電車往飯店 → Check-in"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">🌅 上午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🗺️</span>
-                                景點探索
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🗺️</span>景點探索</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：逛國際通 → 琉球王國城跡 → 在地特色商店"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🍜 中午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🍽️</span>
-                                午餐推薦
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🍽️</span>午餐推薦</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：豬肉蛋飯糰 / 沖繩麵 / 地道食堂推薦"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">☀️ 下午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🎒</span>
-                                下午行程
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🎒</span>下午行程</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：紅型工藝館 → 波上宮 → 海灘漫步"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🌆 晚餐</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🍱</span>
-                                晚間活動
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🍱</span>晚間活動</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：國際通夜市 → 沖繩料理餐廳 → 夜景散步"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Day 2: 9/21 -->
-            <div id="day2" class="day-content">
-                <div style="padding: 20px; background: radial-gradient(circle at 20% 30%, rgba(255, 192, 203, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 50%), radial-gradient(circle at 40% 70%, rgba(255, 69, 0, 0.1) 0%, transparent 50%), radial-gradient(circle at 70% 60%, rgba(138, 43, 226, 0.12) 0%, transparent 50%), linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: 12px; margin-bottom: 20px; position: relative;">
-                    <div style="position: absolute; top: 10px; right: 15px; font-size: 1.8rem; opacity: 0.3; line-height: 1.3; pointer-events: none; animation: twinkle 2s infinite;">✨ 🎆</div>
-                    <div class="day-header" style="background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.2);">
+            <!-- Day 2 -->
+            <div id="day2" class="day-container">
+                <div class="day-bg-wrapper">
+                    <div class="day-header">
                         <div class="day-header-emoji">🎆</div>
                         <div class="day-header-text">
-                            <h2 style="color: #FFD700;">Day 2 - 9月21日</h2>
-                            <p style="color: rgba(255, 255, 255, 0.8);">星期一 | 節慶慶典風情日</p>
+                            <h2>Day 2 - 9月21日</h2>
+                            <p>星期一 | 節慶慶典風情日</p>
                         </div>
                     </div>
                 </div>
-
                 <div class="itinerary-container">
                     <div class="activity-card transport">
                         <div class="activity-header">
                             <div class="activity-time">🌅 早晨</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🚊</span>
-                                早起探索
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🚊</span>早起探索</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：飯店早餐 → 單軌電車出發 → 尋找特色地點"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">🌅 上午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🎪</span>
-                                主要景點
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🎪</span>主要景點</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：首里城 → 傳統工藝體驗 → 文化館參觀"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🍜 中午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🍽️</span>
-                                午餐推薦
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🍽️</span>午餐推薦</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：傳統沖繩料理 / 知名食堂 / 在地美食"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">☀️ 下午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🎭</span>
-                                下午行程
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🎭</span>下午行程</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：美術館 → 文化活動 → 手工藝工坊"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🌆 晚餐</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">✨</span>
-                                夜間慶典
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">✨</span>夜間慶典</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：煙火表演 / 夜間活動 / 特色晚餐"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Day 3: 9/22 -->
-            <div id="day3" class="day-content">
-                <div style="padding: 20px; background: radial-gradient(ellipse at 50% 0%, rgba(79, 160, 177, 0.2) 0%, transparent 70%), linear-gradient(180deg, #E0F6FF 0%, #B3E5FC 40%, #81D4FA 100%); border-radius: 12px; margin-bottom: 20px; position: relative;">
-                    <div style="position: absolute; top: 10px; right: 15px; font-size: 2.2rem; opacity: 0.2; line-height: 1.2; pointer-events: none; animation: swim 20s linear infinite;">🐠 🐟 🐡 🦈</div>
+            <!-- Day 3 -->
+            <div id="day3" class="day-container">
+                <div class="day-bg-wrapper">
                     <div class="day-header">
                         <div class="day-header-emoji">🐠</div>
                         <div class="day-header-text">
@@ -690,69 +543,48 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="itinerary-container">
                     <div class="activity-card transport">
                         <div class="activity-header">
                             <div class="activity-time">🌅 早晨</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🚌</span>
-                                出發前往
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🚌</span>出發前往</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：飯店早餐 → 搭乘交通工具 → 前往景點"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">🌅 上午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🐠</span>
-                                美麗海水族館
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🐠</span>美麗海水族館</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：參觀主展館 → 鯨鯊區 → 觸摸互動區 → 海龜檢查站"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🍜 中午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🍽️</span>
-                                水族館餐飲
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🍽️</span>水族館餐飲</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：館內餐廳 / 海景咖啡廳 / 便當盒飯"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">☀️ 下午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🏖️</span>
-                                周邊活動
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🏖️</span>周邊活動</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：沙灘漫步 → 海邊餐廳 → 其他景點遊覽"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🌆 晚餐</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🌊</span>
-                                晚間享受
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🌊</span>晚間享受</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：海邊落日 → 海鮮大餐 → 夜間遊覽"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Day 4: 9/23 -->
-            <div id="day4" class="day-content">
-                <div style="padding: 20px; background: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(195, 106, 85, 0.04) 20px, rgba(195, 106, 85, 0.04) 40px), linear-gradient(135deg, #FFE5D9 0%, #FFD7CC 50%, #FFC9B8 100%); border-radius: 12px; margin-bottom: 20px; position: relative;">
-                    <div style="position: absolute; top: 10px; right: 15px; font-size: 2rem; opacity: 0.18; line-height: 1.2; pointer-events: none;">🛍️ 👜 💄</div>
+            <!-- Day 4 -->
+            <div id="day4" class="day-container">
+                <div class="day-bg-wrapper">
                     <div class="day-header">
                         <div class="day-header-emoji">🛍️</div>
                         <div class="day-header-text">
@@ -761,69 +593,48 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="itinerary-container">
                     <div class="activity-card transport">
                         <div class="activity-header">
                             <div class="activity-time">🌅 早晨</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🚊</span>
-                                出發血拼
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🚊</span>出發血拼</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：飯店出發 → 單軌電車 → 購物中心"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">🌅 上午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🏬</span>
-                                購物天堂
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🏬</span>購物天堂</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：國際通血拼 → DFS 免稅店 → 本地品牌購物"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🍜 中午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🍽️</span>
-                                品嚐美食
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🍽️</span>品嚐美食</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：國際通餐廳 / 人氣咖啡廳 / 特色小食"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">☀️ 下午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">💳</span>
-                                繼續血拼
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">💳</span>繼續血拼</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：化妝品店 → 服飾品牌 → 伴手禮購物"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🌆 晚餐</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🎉</span>
-                                晚間享樂
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🎉</span>晚間享樂</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：國際通夜景 → 特色餐廳 → 街頭小食"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Day 5: 9/24 -->
-            <div id="day5" class="day-content">
-                <div style="padding: 20px; background: repeating-linear-gradient(45deg, transparent, transparent 25px, rgba(79, 160, 177, 0.03) 25px, rgba(79, 160, 177, 0.03) 50px), linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%); border-radius: 12px; margin-bottom: 20px; position: relative;">
-                    <div style="position: absolute; top: 10px; right: 15px; font-size: 2rem; opacity: 0.18; line-height: 1.2; pointer-events: none;">💳 🛒 👜</div>
+            <!-- Day 5 -->
+            <div id="day5" class="day-container">
+                <div class="day-bg-wrapper">
                     <div class="day-header">
                         <div class="day-header-emoji">💎</div>
                         <div class="day-header-text">
@@ -832,48 +643,32 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="itinerary-container">
                     <div class="activity-card transport">
                         <div class="activity-header">
                             <div class="activity-time">🌅 早晨</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">⏰</span>
-                                最後採購
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">⏰</span>最後採購</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：飯店收拾行李 → 逛最後幾家店 → 最後採購機會"></textarea>
                     </div>
-
                     <div class="activity-card attraction">
                         <div class="activity-header">
                             <div class="activity-time">🌅 上午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🎁</span>
-                                伴手禮採購
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🎁</span>伴手禮採購</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：沖繩特產店 → 便利店伴手禮 → 最後禮物採購"></textarea>
                     </div>
-
                     <div class="activity-card dining">
                         <div class="activity-header">
                             <div class="activity-time">🍜 中午</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🍽️</span>
-                                告別午餐
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🍽️</span>告別午餐</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：最後的沖繩美食 / 鄉愁餐廳 / 特別推薦餐飲"></textarea>
                     </div>
-
                     <div class="activity-card transport">
                         <div class="activity-header">
                             <div class="activity-time">✈️ 回程</div>
-                            <div class="activity-title">
-                                <span class="activity-title-emoji">🛫</span>
-                                返回那霸機場
-                            </div>
+                            <div class="activity-title"><span class="activity-title-emoji">🛫</span>返回那霸機場</div>
                         </div>
                         <textarea class="activity-input" placeholder="例：14:00 Check-out → 單軌電車前往機場 → 搭機返台"></textarea>
                     </div>
@@ -881,189 +676,95 @@
             </div>
         </div>
 
-        <!-- 區塊二：行前清單 -->
+        <!-- 行前清單 -->
         <div id="packing" class="tab-content">
             <div class="intro-banner">
                 📋 <b>行前清單</b>：點擊方框勾選已準備的項目
             </div>
 
             <h3>📄 重要文件</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>護照正本、台灣駕照（非必需，但備用） 🪪</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>機票 / 預訂確認單 ✈️</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>飯店訂單 & 聯絡資訊 🏨</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>護照正本、台灣駕照（非必需） 🪪</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>機票 / 預訂確認單 ✈️</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>飯店訂單 & 聯絡資訊 🏨</span></label>
 
             <h3>💰 金錢 & 卡片</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>日幣現金 (機場兌換或提前準備) 💴</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>高海外回饋信用卡 💳</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>ICOCA 卡或其他交通卡 (搭乘單軌電車)</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>日幣現金 (機場兌換) 💴</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>高海外回饋信用卡 💳</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>ICOCA 卡或交通卡</span></label>
 
             <h3>📱 通訊 & 電子產品</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>日本 eSIM / 網卡 📱</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>手機、充電線、行動電源 🔌</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>相機/攝影機 & 記憶卡 📷</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>日本 eSIM / 網卡 📱</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>手機、充電線、行動電源 🔌</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>相機/攝影機 & 記憶卡 📷</span></label>
 
             <h3>🎒 衣物 & 日用品</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>換洗衣物 & 內衣褲 👕</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>輕薄外套 & 防曬外套 🧥</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>舒適的行走鞋 & 涼鞋 👟</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>盥洗用品 & 化妝品 🧴</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>眼鏡 / 隱形眼鏡 & 藥水 👓</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>換洗衣物 & 內衣褲 👕</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>輕薄外套 & 防曬外套 🧥</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>舒適行走鞋 & 涼鞋 👟</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>盥洗用品 & 化妝品 🧴</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>眼鏡 / 隱形眼鏡 & 藥水 👓</span></label>
 
             <h3>🚌 大眾交通相關</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>單軌電車路線圖 / 手機 App 🚊</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>飯店 & 景點的地址 (日文)</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>翻譯 App (Google Translate, DeepL)</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>單軌電車路線圖 / App 🚊</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>飯店 & 景點地址 (日文)</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>翻譯 App</span></label>
 
             <h3>🛍️ 購物建議</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>購物袋/背包 (國際通採購用) 🛍️</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>退稅卡 / 了解免稅店位置</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>購物袋/背包 🛍️</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>退稅卡 / 免稅店位置</span></label>
 
             <h3>💊 藥物 & 健康</h3>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>常用藥物 & 維他命 💊</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>防曬乳 SPF50+ & 曬後修復 ☀️</span>
-            </label>
-            <label class="checklist-item">
-                <input type="checkbox">
-                <span>蚊蟲叮咬藥膏 🦟</span>
-            </label>
+            <label class="checklist-item"><input type="checkbox"><span>常用藥物 & 維他命 💊</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>防曬乳 SPF50+ & 曬後修復 ☀️</span></label>
+            <label class="checklist-item"><input type="checkbox"><span>蚊蟲叮咬藥膏 🦟</span></label>
         </div>
 
-        <!-- 區塊三：回憶足跡 -->
+        <!-- 回憶足跡 -->
         <div id="photos" class="tab-content">
             <div class="intro-banner">
                 📸 <b>回憶足跡</b>：上傳你的沖繩旅遊照片，留下美好回憶！
             </div>
-
             <div class="photo-placeholder">
-                📷 點此上傳相片 
-                <br><br>
-                (在此區域預留空間給你添加照片)
-            </div>
-
-            <div style="background: white; border: 1px solid #E8DCC4; padding: 20px; border-radius: 12px; margin-top: 20px; text-align: center; color: var(--text-muted);">
-                <p>💡 提示：可以在 HTML 中加入 &lt;img&gt; 標籤來展示照片</p>
-                <p style="font-size: 0.9rem; margin-top: 10px;">格式範例: &lt;img src="photo.jpg" style="width: 100%; border-radius: 12px; margin: 10px 0;"&gt;</p>
+                📷 點此上傳相片<br><br>(預留空間給你添加照片)
             </div>
         </div>
     </div>
 
     <script>
-        // 頁籤切換功能
-        function switchTab(tabName) {
-            // 隱藏所有頁籤內容
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
-
-            // 移除所有按鈕的 active 狀態
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-
-            // 顯示選中的頁籤
-            document.getElementById(tabName).classList.add('active');
-
-            // 標記按鈕為 active
-            event.target.closest('.tab-btn').classList.add('active');
-        }
-
-        // 日期卡片切換 - 修正版本
-        function switchDay(event, dayId) {
-            event.preventDefault();
+        function switchTab(e, tabName) {
+            e.preventDefault();
             
-            // 隱藏所有日期內容
-            const dayContents = document.querySelectorAll('.day-content');
-            dayContents.forEach(content => content.classList.remove('active'));
-
-            // 移除所有日期卡片的 active 狀態
-            const dateCards = document.querySelectorAll('.date-card');
-            dateCards.forEach(card => card.classList.remove('active'));
-
-            // 顯示選中的日期
-            const selectedDay = document.getElementById(dayId);
-            if (selectedDay) {
-                selectedDay.classList.add('active');
-            }
-
-            // 標記卡片為 active
-            event.currentTarget.classList.add('active');
-
-            // 滾動到頂部
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // 隱藏所有tab內容
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            // 移除所有按鈕active狀態
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            // 顯示選中的tab
+            document.getElementById(tabName).classList.add('active');
+            e.currentTarget.classList.add('active');
         }
 
-        // 保存 textarea 資料到 localStorage
-        document.querySelectorAll('textarea').forEach(textarea => {
-            const id = 'textarea_' + Math.random().toString(36);
-            textarea.id = id;
+        function switchDay(element) {
+            const dayId = element.getAttribute('data-day');
+            
+            // 隱藏所有day-container
+            document.querySelectorAll('.day-container').forEach(d => d.classList.remove('active'));
+            // 移除所有date-card active狀態
+            document.querySelectorAll('.date-card').forEach(c => c.classList.remove('active'));
+            
+            // 顯示選中的day
+            document.getElementById(dayId).classList.add('active');
+            element.classList.add('active');
+        }
 
-            // 載入已保存的資料
-            const saved = localStorage.getItem(id);
+        // 保存textarea內容
+        document.querySelectorAll('.activity-input').forEach((textarea, index) => {
+            const key = 'activity_' + index;
+            const saved = localStorage.getItem(key);
             if (saved) textarea.value = saved;
-
-            // 每當輸入時自動保存
+            
             textarea.addEventListener('input', () => {
-                localStorage.setItem(id, textarea.value);
+                localStorage.setItem(key, textarea.value);
             });
         });
     </script>
